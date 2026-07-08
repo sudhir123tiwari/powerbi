@@ -1,0 +1,95 @@
+table Date
+	lineageTag: 110ed47b-daa6-4506-a82d-3e8a74060cae
+
+	column Date
+		formatString: Long Date
+		lineageTag: d4dfe23a-f69a-40ff-b462-a00a63097b9f
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		variation Variation
+			isDefault
+			relationship: 709524dc-7160-4584-97a2-ca123cf0d361
+			defaultHierarchy: LocalDateTable_cc82c9cb-3c33-4aca-bb41-e6600fc91c6a.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Year
+		formatString: 0
+		lineageTag: 4cafbf9b-08cb-4154-a752-95cebb0b17c8
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Year]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month
+		formatString: 0
+		lineageTag: 0026202a-2b68-48d9-86f4-c44f475acf15
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Month]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Day
+		lineageTag: 5892df66-cd13-4435-ba55-71a2cabda469
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Day]
+
+		annotation SummarizationSetBy = Automatic
+
+	column WeekDay
+		formatString: 0
+		lineageTag: 6959b34e-72db-4c0f-a487-eb16653ab28a
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [WeekDay]
+
+		annotation SummarizationSetBy = Automatic
+
+	column WeekName
+		formatString: 0
+		lineageTag: 48233f65-1b95-46a7-99f3-5135a528d4e2
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [WeekName]
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthName
+		lineageTag: f7f805cb-8570-42e6-b0c1-8e2239e09c76
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [MonthName]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Week\end\day =
+			SWITCH(TRUE(),
+			                    [Day]="Sat" ,"Weekend",
+			                    [Day]="Sun","Weekend",
+			                    "Weekday")
+		lineageTag: ac717d6d-c1b5-4027-9a81-a400b373a2a0
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Date = calculated
+		mode: import
+		source =
+				ADDCOLUMNS(CALENDAR(MIN(spotify_history[date]),MAX(spotify_history[date])),
+				    "Year",YEAR([Date]),
+				    "Month",MONTH([Date]),
+				    "Day",FORMAT([Date],"DDD"),
+				    "WeekDay",WEEKDAY([Date],2),
+				    "MonthName",FORMAT([Date],"MMM"),
+				    "WeekName",WEEKNUM([Date])
+				)
+
+	annotation PBI_Id = 5c0686e0cda34909b3287cb9540e4524
+

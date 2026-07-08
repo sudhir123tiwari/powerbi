@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "spot"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "c5b7686d-5290-47f9-b8d4-4df8e4e71e52"
+  }
+}

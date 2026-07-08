@@ -1,0 +1,23 @@
+model Model
+	culture: en-IN
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-IN
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["spotify_history"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table spotify_history
+ref table DateTableTemplate_6694fc5c-c0ac-4197-9700-303edacb8e83
+ref table Date
+ref table Measure
+ref table LocalDateTable_66ebe8fd-72ec-4b10-b91f-2ceeb8548db1
+ref table LocalDateTable_cc82c9cb-3c33-4aca-bb41-e6600fc91c6a
+
+ref cultureInfo en-IN
+

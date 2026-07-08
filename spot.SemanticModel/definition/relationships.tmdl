@@ -1,0 +1,14 @@
+relationship c6e22fd4-8fd8-4079-86b1-88535189ff86
+	joinOnDateBehavior: datePartOnly
+	fromColumn: spotify_history.ts
+	toColumn: LocalDateTable_66ebe8fd-72ec-4b10-b91f-2ceeb8548db1.Date
+
+relationship 709524dc-7160-4584-97a2-ca123cf0d361
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Date.Date
+	toColumn: LocalDateTable_cc82c9cb-3c33-4aca-bb41-e6600fc91c6a.Date
+
+relationship 46df0739-9a98-cbfa-f26f-cf7866a07065
+	fromColumn: spotify_history.date
+	toColumn: Date.Date
+

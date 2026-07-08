@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "spot"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "75b7936c-ffe7-4abb-82d7-ec068e3bff7e"
+  }
+}

@@ -1,0 +1,24 @@
+table Measure
+	lineageTag: 3c721eb9-fa04-4bc3-9561-4fe654049d79
+
+	measure 'Total Album' = CALCULATE(DISTINCTCOUNT(spotify_history[album_name]))
+		formatString: 0
+		lineageTag: 8ac49e9a-0818-44e8-bf2d-5c6fb7b6f4e3
+
+	column Column
+		formatString: 0
+		lineageTag: 4beaf7e2-79c4-4bfd-92c7-e315edec7c65
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Column]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Measure = calculated
+		mode: import
+		source = Row("Column", BLANK())
+
+	annotation PBI_Id = 5e103bd417e34cb68d3c167f4d6cd9a5
+
+	annotation 436ba87b-9c83-4389-a31b-ebd06a36be98 = {"Expression":""}
+

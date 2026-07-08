@@ -1,0 +1,136 @@
+table spotify_history
+	lineageTag: 6d3294e4-45c0-4682-989d-2f4dc008f3e2
+
+	column spotify_track_uri
+		dataType: string
+		lineageTag: d50e1df2-ea11-4ac7-ba34-af05cb399cc8
+		summarizeBy: none
+		sourceColumn: spotify_track_uri
+
+		annotation SummarizationSetBy = Automatic
+
+	column ts
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: b17839f9-88dd-4111-bc24-f36bb0564ae5
+		summarizeBy: none
+		sourceColumn: ts
+
+		variation Variation
+			isDefault
+			relationship: c6e22fd4-8fd8-4079-86b1-88535189ff86
+			defaultHierarchy: LocalDateTable_66ebe8fd-72ec-4b10-b91f-2ceeb8548db1.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column platform
+		dataType: string
+		lineageTag: a8f680d0-23d4-4f8f-80f9-fc98e4fbf036
+		summarizeBy: none
+		sourceColumn: platform
+
+		annotation SummarizationSetBy = Automatic
+
+	column ms_played
+		dataType: int64
+		formatString: 0
+		lineageTag: f4ac9b38-5526-4051-add6-d29023c52c50
+		summarizeBy: sum
+		sourceColumn: ms_played
+
+		annotation SummarizationSetBy = Automatic
+
+	column track_name
+		dataType: string
+		lineageTag: 0e7378cc-2002-43ab-a75e-d147e00ed3ee
+		summarizeBy: none
+		sourceColumn: track_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column artist_name
+		dataType: string
+		lineageTag: dc0d509e-6134-4847-925e-99be3c2b5741
+		summarizeBy: none
+		sourceColumn: artist_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column album_name
+		dataType: string
+		lineageTag: b4f6ec2d-8b28-43ea-8486-174a9bc64918
+		summarizeBy: none
+		sourceColumn: album_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column reason_start
+		dataType: string
+		lineageTag: 35a70b01-a5ed-40b8-b87e-bf5cfdfdf618
+		summarizeBy: none
+		sourceColumn: reason_start
+
+		annotation SummarizationSetBy = Automatic
+
+	column reason_end
+		dataType: string
+		lineageTag: 92cfbecb-43b1-48eb-ab2d-852cbdaa5a04
+		summarizeBy: none
+		sourceColumn: reason_end
+
+		annotation SummarizationSetBy = Automatic
+
+	column shuffle
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 0839ca58-590b-4b57-8489-50da2ab512fc
+		summarizeBy: none
+		sourceColumn: shuffle
+
+		annotation SummarizationSetBy = Automatic
+
+	column skipped
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 914bfea4-0553-4f73-a763-7ec2b37cc92a
+		summarizeBy: none
+		sourceColumn: skipped
+
+		annotation SummarizationSetBy = Automatic
+
+	column date = DATE(YEAR(spotify_history[ts]),MONTH(spotify_history[ts]),DAY(spotify_history[ts]))
+		formatString: Long Date
+		lineageTag: b4357226-7dfb-4226-8c68-e78ceb96c300
+		summarizeBy: none
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Time = TIME(HOUR(spotify_history[ts]),MINUTE(spotify_history[ts]),SECOND(spotify_history[ts]))
+		formatString: Long Time
+		lineageTag: 19a3b43f-0d14-46be-86b0-eedf450ac622
+		summarizeBy: none
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Time
+
+	partition spotify_history = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("D:\New folder (3).D\Spotify Analysis - Power BI-20260707T152516Z-3-001\Spotify Analysis - Power BI\spotify_history.csv"),[Delimiter=",", Columns=11, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"spotify_track_uri", type text}, {"ts", type datetime}, {"platform", type text}, {"ms_played", Int64.Type}, {"track_name", type text}, {"artist_name", type text}, {"album_name", type text}, {"reason_start", type text}, {"reason_end", type text}, {"shuffle", type logical}, {"skipped", type logical}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
